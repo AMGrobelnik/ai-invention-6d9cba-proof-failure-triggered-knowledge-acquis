@@ -1,9 +1,9 @@
 # review_paper — test_idea
 
-> Phase: `invention_loop` · round 1 · Substep: `review_paper`
-> Run: `e9965` — Proof-Failure-Triggered Knowledge Acquisition: A Demand-Driven Approach to Auditable Neuro-Symbolic Reasoning
+> Phase: `invention_loop` · round 1 · `review_paper`
+> Run: `e9965` — Proof-Failure-Triggered Knowledge Acquisition: A Demand-Driven Approach to Audit
 >
-> Full, verbatim record of every prompt the AI Inventor pipeline gave the agent(s) in this substep — system-user, human-user and skill-input — in the order they landed. Nothing truncated.
+> Full, verbatim record of every prompt the AI Inventor pipeline gave this agent — system-user, human-user and skill-input — in the order they landed. Nothing truncated.
 
 ## Task: `review_paper` (terminal_claude_agent)
 
