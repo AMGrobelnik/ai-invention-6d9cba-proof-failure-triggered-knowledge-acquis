@@ -1,0 +1,58 @@
+{
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "Document: All people who regularly drink coffee are dependent on caffeine.\nPeople regularly drink coffee, or they don't want to be addicted to caffeine, or both.\nNo one who doesn't want to be addicted to caffeine is unaware that caffeine is a drug.\nRina is either a student who is unaware that caffeine is a drug, or she is not a student and is she aware that caffeine is a drug.\nRina  is either a student who is dependent on caffeine, or she is not a student and not dependent on caffeine.\n\nQuery: Is the following true? Rina doesn't want to be addicted to caffeine or is unaware that caffeine is a drug.",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_reasoning_type": "first_order_logic",
+          "metadata_split": "train",
+          "metadata_story_id": "406",
+          "metadata_example_id": "1126",
+          "metadata_n_atomic_facts": 5,
+          "metadata_n_fol_steps": 5,
+          "metadata_multi_hop_depth": 5,
+          "metadata_premises_fol": "∀x (DrinkRegularly(x, coffee) → IsDependentOn(x, caffeine))\n∀x (DrinkRegularly(x, coffee)  ∨ (¬WantToBeAddictedTo(x, caffeine)))\n∀x (¬WantToBeAddictedTo(x, caffeine) → ¬AwareThatDrug(x, caffeine))\n¬(Student(rina) ⊕  ¬AwareThatDrug(rina, caffeine))\n¬(IsDependentOn(rina, caffeine) ⊕ Student(rina))",
+          "metadata_conclusion_fol": "¬WantToBeAddictedTo(rina, caffeine) ∨ (¬AwareThatDrug(rina, caffeine))",
+          "metadata_conclusion": "Rina doesn't want to be addicted to caffeine or is unaware that caffeine is a drug.",
+          "metadata_task_type": "logical_entailment"
+        },
+        {
+          "input": "Document: All people who regularly drink coffee are dependent on caffeine.\nPeople regularly drink coffee, or they don't want to be addicted to caffeine, or both.\nNo one who doesn't want to be addicted to caffeine is unaware that caffeine is a drug.\nRina is either a student who is unaware that caffeine is a drug, or she is not a student and is she aware that caffeine is a drug.\nRina  is either a student who is dependent on caffeine, or she is not a student and not dependent on caffeine.\n\nQuery: Is the following true? Rina eith doesn't want to be addicted to caffeine or is unaware that caffeine is a drug.",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_reasoning_type": "first_order_logic",
+          "metadata_split": "train",
+          "metadata_story_id": "406",
+          "metadata_example_id": "1127",
+          "metadata_n_atomic_facts": 5,
+          "metadata_n_fol_steps": 5,
+          "metadata_multi_hop_depth": 5,
+          "metadata_premises_fol": "∀x (DrinkRegularly(x, coffee) → IsDependentOn(x, caffeine))\n∀x (DrinkRegularly(x, coffee)  ∨ (¬WantToBeAddictedTo(x, caffeine)))\n∀x (¬WantToBeAddictedTo(x, caffeine) → ¬AwareThatDrug(x, caffeine))\n¬(Student(rina) ⊕  ¬AwareThatDrug(rina, caffeine))\n¬(IsDependentOn(rina, caffeine) ⊕ Student(rina))",
+          "metadata_conclusion_fol": "¬WantToBeAddictedTo(rina, caffeine) ⊕ ¬AwareThatDrug(rina, caffeine)",
+          "metadata_conclusion": "Rina eith doesn't want to be addicted to caffeine or is unaware that caffeine is a drug.",
+          "metadata_task_type": "logical_entailment"
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Context: Charlie is young. Eric is round. Eric is kind. Eric is green. Eric is big. Harry is cold. Harry is blue. If someone is kind and rough then they are big. If someone is round and rough and green then they are young. If someone is red and green then they are rough. If someone is big and young then they are nice. If someone is green and big and blue then they are young. If someone is rough and blue and nice then they are green. If someone is big and kind then they are rough.\n\nQuery: Harry is kind.",
+          "output": "not entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_reasoning_type": "rule_based_deduction",
+          "metadata_split": "train",
+          "metadata_config": "NatLang",
+          "metadata_multi_hop_depth": 0,
+          "metadata_n_facts": 7,
+          "metadata_n_rules": 7,
+          "metadata_task_type": "logical_entailment"
+        }
+      ]
+    }
+  ]
+}

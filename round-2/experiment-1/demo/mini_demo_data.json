@@ -1,0 +1,62 @@
+{
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "Document: All rabbits have fur.\nSome pets are rabbits.\n\nConclusion: Some pets have fur.",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_multi_hop_depth": 1,
+          "metadata_example_id": "f1",
+          "metadata_premises_fol": "All(x, Rabbit(x) -> HasFur(x)). Some(x, Pet(x) & Rabbit(x)). Conclude: Some(x, Pet(x) & HasFur(x)).",
+          "metadata_conclusion": "Some pets have fur."
+        },
+        {
+          "input": "Document: All birds can fly.\nEagles are birds.\n\nConclusion: Eagles can fly.",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_multi_hop_depth": 1,
+          "metadata_example_id": "f2",
+          "metadata_premises_fol": "All(x, Bird(x) -> CanFly(x)). Eagle(e) & Bird(e). Conclude: CanFly(e).",
+          "metadata_conclusion": "Eagles can fly."
+        },
+        {
+          "input": "Document: No fish are mammals.\nAll whales are mammals.\n\nConclusion: Whales are not fish.",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_multi_hop_depth": 2,
+          "metadata_example_id": "f3",
+          "metadata_premises_fol": "Not(x, Fish(x) & Mammal(x)). All(x, Whale(x) -> Mammal(x)). Conclude: Not(x, Whale(x) & Fish(x)).",
+          "metadata_conclusion": "Whales are not fish."
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Context: Alice is tall. Bob is smart. If someone is smart then they are kind.\n\nStatement: Bob is kind.",
+          "output": "entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_multi_hop_depth": 1,
+          "metadata_example_id": "r1"
+        },
+        {
+          "input": "Context: Charlie is red. Dave is blue. If someone is red and blue then they are purple.\n\nStatement: Charlie is purple.",
+          "output": "not entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_multi_hop_depth": 1,
+          "metadata_example_id": "r2"
+        },
+        {
+          "input": "Context: Eric is young. Fred is happy. If someone is young then they are curious. If someone is curious then they are thoughtful.\n\nStatement: Eric is thoughtful.",
+          "output": "entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_multi_hop_depth": 2,
+          "metadata_example_id": "r3"
+        }
+      ]
+    }
+  ]
+}
