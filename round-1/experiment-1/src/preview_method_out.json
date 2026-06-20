@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "method_name": "Demand-Driven Neuro-Symbolic Reasoning",
+    "description": "Proof-failure-triggered LLM bridge-fact acquisition for kinship reasoning. Compares CoT baseline, upfront extraction baseline, and demand-driven symbolic proof.",
+    "model": "anthropic/claude-haiku-4-5",
+    "dataset": "CLUTRR (nnonta/clutrr)",
+    "n_examples": 50,
+    "hop_distribution": {
+      "2": 50
+    },
+    "accuracy_comparison": {
+      "cot_baseline": 0.66,
+      "upfront_extraction_baseline": 0.46,
+      "demand_driven_our_method": 0.62,
+      "uplift_vs_cot": -0.04,
+      "uplift_vs_upfront": 0.16
+    },
+    "feasibility": {
+      "avg_bridge_queries_per_example": 3.0,
+      "max_allowed": 15,
+      "path_found_rate_demand_driven": 0.92,
+      "path_found_rate_upfront": 0.74,
+      "avg_triples_extracted_upfront": 2.34
+    },
+    "hallucination": {
+      "bridge_fact_utilization_rate": 0.4463,
+      "note": "Proportion of acquired bridge facts that appear in final proof path",
+      "demand_driven_provenance_rate": 1.0,
+      "upfront_provenance_rate": 1.0
+    },
+    "auditability": {
+      "all_steps_have_provenance": true,
+      "trace_format": "(subject, relation, object) with source annotation"
+    },
+    "cost": {
+      "calls": 268,
+      "input_tokens": 53399,
+      "output_tokens": 14448,
+      "cost_usd": 0.1005,
+      "budget_usd": 9.0,
+      "budget_headroom_usd": 8.8995
+    },
+    "analysis": {
+      "extraction_precision_recall": {
+        "upfront": {
+          "precision": 0.61,
+          "recall": 0.61,
+          "f1": 0.61
+        },
+        "demand_driven": {
+          "precision": 0.74,
+          "recall": 0.74,
+          "f1": 0.74
+        }
+      },
+      "accuracy_by_hop": {
+        "2": {
+          "n": 50,
+          "cot": 0.66,
+          "upfront": 0.46,
+          "demand_driven": 0.62
+        }
+      },
+      "hallucination": {
+        "bridge_facts_total": 79,
+        "bridge_facts_not_in_gold": 8,
+        "hallucination_rate": 0.1013
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "CLUTRR kinship reasoning",
+      "examples": [
+        {
+          "input": "Story: [Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.... | Query: relationship from Herman to Rosalee",
+          "output": "daughter-in-law",
+          "predict_cot_baseline": "daughter-in-law",
+          "predict_upfront_baseline": "daughter-in-law",
+          "predict_demand_driven": "daughter-in-law",
+          "metadata_n_hops": "2",
+          "metadata_task_name": "task_1.2",
+          "metadata_cot_baseline_correct": "True",
+          "metadata_upfront_baseline_correct": "True",
+          "metadata_demand_driven_correct": "True",
+          "metadata_id": "00eabf71-62a0-446b-9c7d-df3896af0eb2",
+          "metadata_entities": "['Herman', 'James', 'Rosalee']"
+        },
+        {
+          "input": "Story: [Stephanie] and her brother [Herman] are playing the opening game. [Herman]'s son [Guy] is going to watch them.... | Query: relationship from Stephanie to Guy",
+          "output": "nephew",
+          "predict_cot_baseline": "aunt",
+          "predict_upfront_baseline": "nephew",
+          "predict_demand_driven": "nephew",
+          "metadata_n_hops": "2",
+          "metadata_task_name": "task_1.2",
+          "metadata_cot_baseline_correct": "False",
+          "metadata_upfront_baseline_correct": "True",
+          "metadata_demand_driven_correct": "True",
+          "metadata_id": "73e7b44f-3a09-40af-bea8-5092dc333d27",
+          "metadata_entities": "['Stephanie', 'Herman', 'Guy']"
+        },
+        {
+          "input": "Story: [Constance] adores her daughter [Mary]. [Mary] loves her very much, too. [Constance] and her daughter [Kelly] went to church. They were both very religious.... | Query: relationship from Mary t...",
+          "output": "granddaughter",
+          "predict_cot_baseline": "sister",
+          "predict_upfront_baseline": "sister",
+          "predict_demand_driven": "sister",
+          "metadata_n_hops": "2",
+          "metadata_task_name": "task_1.2",
+          "metadata_cot_baseline_correct": "False",
+          "metadata_upfront_baseline_correct": "False",
+          "metadata_demand_driven_correct": "False",
+          "metadata_id": "f95a9289-1739-48b8-94cd-9fa9860a866b",
+          "metadata_entities": "['Constance', 'Mary', 'Kelly']"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "sentence1": "[Ashley]'s daughter, [Lillian], asked her mom to read her a story. [Nicholas]'s sister [Lillian] asked him for some help planting her garden.",
+    "sentence2": "('Ashley', 'Nicholas')",
+    "labels": 15
+  },
+  {
+    "sentence1": "[Nancy] likes to cut the hair of her daughter [Heidi]. [Heidi]'s sister [Lorraine] went to beauty school and taught them all how to cut hair expertly.",
+    "sentence2": "('Nancy', 'Lorraine')",
+    "labels": 2
+  },
+  {
+    "sentence1": "[Dale] and his sister [Nancy] are decorating for a party. [Nancy]'s daughter [Louise] thinks the party will be fun.",
+    "sentence2": "('Dale', 'Louise')",
+    "labels": 13
+  }
+]

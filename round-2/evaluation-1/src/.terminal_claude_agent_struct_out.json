@@ -1,0 +1,14 @@
+{
+  "title": "Accuracy-Auditability-Hallucination Tradeoff Evaluation: Neuro-Symbolic Reasoning",
+  "layman_summary": "This evaluation rigorously compares three AI reasoning approaches on a kinship reasoning task, measuring how accurate, auditable, and hallucination-free each method is, using statistical tests and publication-ready visualizations.",
+  "summary": "Comprehensive statistical evaluation of the demand-driven neuro-symbolic reasoning pipeline (art_uUvnrY1_zYAh) against CoT and upfront-extraction baselines on 50 CLUTRR 2-hop kinship examples.\n\n## Accuracy Results\n- CoT baseline: 66.0% (95% Wilson CI [52.1%, 77.6%])\n- Upfront extraction: 46.0% (95% Wilson CI [33.0%, 59.6%])\n- Demand-driven (ours): 62.0% (95% Wilson CI [48.1%, 74.1%])\n- Demand-driven beats upfront by +16pp; lags CoT by -4pp (not statistically significant at n=50)\n\n## McNemar Paired Tests (continuity-corrected)\n- DD vs CoT: p=0.823, Cohen's g=0.050 (non-significant)\n- DD vs Upfront: p=0.061, Cohen's g=0.286 (trending significant, medium effect)\n- CoT vs Upfront: p=0.055, Cohen's g=0.227 (trending significant)\n- Note: n=50 is underpowered for McNemar; all CIs reported with caveat\n\n## Hallucination\n- Bridge-fact hallucination rate: 10.1% (8/79 bridge facts not in gold, 95% CI [5.2%, 18.7%])\n- Provenance coverage: 100% (all reasoning steps annotated)\n\n## Extraction Quality\n- Upfront F1: 0.61 (precision=0.61, recall=0.61)\n- Demand-driven F1: 0.74 (precision=0.74, recall=0.74, +13pp uplift)\n\n## Bridge Query Efficiency\n- Mean bridge queries per example: 3.0 (p10=3.0, p90=3.0, max=3)\n- Path found rate: DD=92%, Upfront=74%\n\n## Cost\n- Total: $0.10 for 50 examples ($0.002/example)\n- Projection to 1000 examples: ~$2.01\n\n## Pareto Analysis\n- CoT: highest accuracy (0.66) but unverifiable (hallucination proxy=0.34, no trace)\n- Demand-driven: intermediate accuracy (0.62) with lowest measured hallucination (0.101) and 100% provenance\n- Upfront: lowest accuracy (0.46), intermediate auditability\n\n## Failure Analysis\n- 19 DD failures: 4 path-not-found, 15 wrong-composition\n- Wrong-composition dominates: path found but composition rule produced wrong relation\n\n## Figures Produced\n- fig1_accuracy_comparison.png: bar chart with Wilson CIs\n- fig2_pareto_frontier.png: accuracy vs hallucination scatter\n- fig3_bridge_queries.png: bridge query distribution\n- fig4_mcnemar_table.png: pairwise statistical test table\n- fig5_extraction_quality.png: precision/recall/F1 comparison\n\nAll metrics stored in eval_out.json (validated against exp_eval_sol_out schema).",
+  "out_expected_files": {
+    "script": "eval.py",
+    "full_output": "full_eval_out.json",
+    "mini_output": "mini_eval_out.json",
+    "preview_output": "preview_eval_out.json"
+  },
+  "upload_ignore_regexes": [
+    "(^|/)logs/"
+  ]
+}

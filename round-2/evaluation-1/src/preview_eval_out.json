@@ -1,0 +1,343 @@
+{
+  "metadata": {
+    "evaluation_name": "Demand-Driven Neuro-Symbolic Reasoning — Comprehensive Evaluation",
+    "description": "Statistical evaluation: accuracy with 95% Wilson CIs, McNemar paired tests, hallucination rate, extraction F1, bridge query efficiency, path found rates, auditability, cost, latency, and failure mode ...",
+    "n_examples": 50,
+    "dataset": "CLUTRR kinship reasoning (2-hop)",
+    "methods_compared": [
+      "cot_baseline",
+      "upfront_extraction_baseline",
+      "demand_driven"
+    ],
+    "statistical_tests": "McNemar's chi2 (continuity corrected), Wilson 95% CI",
+    "power_note": "n=50 is below the recommended n>=200 for high-powered McNemar tests. All pairwise CIs are reported; interpret p-values with caution due to limited power.",
+    "accuracy_summary": {
+      "cot_baseline": {
+        "accuracy": 0.66,
+        "n_correct": 33,
+        "n_total": 50,
+        "wilson_ci_95_low": 0.5215,
+        "wilson_ci_95_high": 0.7756
+      },
+      "upfront_extraction": {
+        "accuracy": 0.46,
+        "n_correct": 23,
+        "n_total": 50,
+        "wilson_ci_95_low": 0.3297,
+        "wilson_ci_95_high": 0.596
+      },
+      "demand_driven": {
+        "accuracy": 0.62,
+        "n_correct": 31,
+        "n_total": 50,
+        "wilson_ci_95_low": 0.4815,
+        "wilson_ci_95_high": 0.7414
+      }
+    },
+    "mcnemar_matrix": {
+      "dd_vs_cot": {
+        "b_a_correct_b_wrong": 9,
+        "c_a_wrong_b_correct": 11,
+        "chi2": 0.05,
+        "p_value": 0.823063,
+        "proportion_diff": -0.04,
+        "ci_95_low": -0.2153,
+        "ci_95_high": 0.1353,
+        "cohens_g": 0.05,
+        "n_pairs": 50
+      },
+      "dd_vs_upfront": {
+        "b_a_correct_b_wrong": 11,
+        "c_a_wrong_b_correct": 3,
+        "chi2": 3.5,
+        "p_value": 0.061369,
+        "proportion_diff": 0.16,
+        "ci_95_low": 0.0133,
+        "ci_95_high": 0.3067,
+        "cohens_g": 0.2857,
+        "n_pairs": 50
+      },
+      "cot_vs_upfront": {
+        "b_a_correct_b_wrong": 16,
+        "c_a_wrong_b_correct": 6,
+        "chi2": 3.6818,
+        "p_value": 0.055009,
+        "proportion_diff": 0.2,
+        "ci_95_low": 0.0161,
+        "ci_95_high": 0.3839,
+        "cohens_g": 0.2273,
+        "n_pairs": 50
+      }
+    },
+    "accuracy_by_hop": {
+      "2": {
+        "n": 50,
+        "cot": {
+          "accuracy": 0.66,
+          "n_correct": 33,
+          "n_total": 50,
+          "wilson_ci_95_low": 0.5215,
+          "wilson_ci_95_high": 0.7756
+        },
+        "upfront": {
+          "accuracy": 0.46,
+          "n_correct": 23,
+          "n_total": 50,
+          "wilson_ci_95_low": 0.3297,
+          "wilson_ci_95_high": 0.596
+        },
+        "demand_driven": {
+          "accuracy": 0.62,
+          "n_correct": 31,
+          "n_total": 50,
+          "wilson_ci_95_low": 0.4815,
+          "wilson_ci_95_high": 0.7414
+        }
+      }
+    },
+    "hallucination": {
+      "bridge_facts_total": 79,
+      "bridge_facts_not_in_gold": 8,
+      "hallucination_rate": 0.1013,
+      "hallucination_ci_95_low": 0.0522,
+      "hallucination_ci_95_high": 0.1873,
+      "interpretation": "8/79 bridge facts not found in gold standard. Note: gold standard coverage may be incomplete; rate is an upper bound."
+    },
+    "extraction_f1": {
+      "upfront_baseline": {
+        "precision": 0.61,
+        "recall": 0.61,
+        "f1": 0.61
+      },
+      "demand_driven": {
+        "precision": 0.74,
+        "recall": 0.74,
+        "f1": 0.74
+      },
+      "f1_uplift_dd_vs_upfront": 0.13
+    },
+    "bridge_query_stats": {
+      "mean": 3.0,
+      "median": 3.0,
+      "p10": 3.0,
+      "p90": 3.0,
+      "max": 3,
+      "total": 150
+    },
+    "path_found_rates": {
+      "demand_driven": 0.92,
+      "upfront": 0.74
+    },
+    "auditability": {
+      "provenance_coverage_rate": 1.0,
+      "avg_trace_steps": 1.98,
+      "all_steps_have_provenance": true,
+      "trace_format": "(subject, relation, object) with source annotation"
+    },
+    "cost": {
+      "total_cost_usd": 0.1005,
+      "n_examples": 50,
+      "cost_per_example_usd": 0.00201,
+      "total_calls": 268,
+      "total_input_tokens": 53399,
+      "total_output_tokens": 14448,
+      "budget_usd": 9.0,
+      "budget_headroom_usd": 8.8995,
+      "cost_per_1000_examples_projection_usd": 2.01
+    },
+    "latency_seconds": {
+      "cot_baseline": {
+        "mean": 2.127,
+        "median": 1.98,
+        "p90": 2.773
+      },
+      "upfront_baseline": {
+        "mean": 1.672,
+        "median": 1.375,
+        "p90": 2.658
+      },
+      "demand_driven": {
+        "mean": 4.292,
+        "median": 4.13,
+        "p90": 5.311
+      }
+    },
+    "pareto_frontier": {
+      "cot_baseline": {
+        "accuracy": 0.66,
+        "hallucination_rate_proxy": 0.33999999999999997,
+        "auditability": 0.0,
+        "note": "no structured trace"
+      },
+      "upfront_extraction": {
+        "accuracy": 0.46,
+        "hallucination_rate_proxy": 0.26,
+        "auditability": 0.5,
+        "note": "structured but no bridge queries"
+      },
+      "demand_driven": {
+        "accuracy": 0.62,
+        "hallucination_rate_proxy": 0.1013,
+        "auditability": 1.0,
+        "note": "full trace with provenance"
+      }
+    },
+    "failure_analysis": {
+      "total_dd_failures": 19,
+      "by_category": {
+        "path_not_found": 4,
+        "wrong_composition": 15,
+        "other": 0
+      },
+      "failure_rate": 0.38,
+      "examples": [
+        {
+          "id": "f95a9289-1739-48b8-94cd-9fa9860a866b",
+          "gold": "granddaughter",
+          "predicted": "sister",
+          "category": "wrong_composition",
+          "bridge_queries": 3,
+          "path_found": true
+        },
+        {
+          "id": "6f8eefeb-6cb7-4075-8a2b-5e239d2e518b",
+          "gold": "brother",
+          "predicted": "unknown",
+          "category": "path_not_found",
+          "bridge_queries": 3,
+          "path_found": false
+        },
+        {
+          "id": "8871aae7-9fea-4a23-a156-65bb1dcc6376",
+          "gold": "mother",
+          "predicted": "daughter",
+          "category": "wrong_composition",
+          "bridge_queries": 3,
+          "path_found": true
+        }
+      ]
+    }
+  },
+  "metrics_agg": {
+    "accuracy_cot": 0.66,
+    "accuracy_upfront": 0.46,
+    "accuracy_demand_driven": 0.62,
+    "accuracy_uplift_dd_vs_cot": -0.04,
+    "accuracy_uplift_dd_vs_upfront": 0.16,
+    "cot_wilson_ci_low": 0.5215,
+    "cot_wilson_ci_high": 0.7756,
+    "upfront_wilson_ci_low": 0.3297,
+    "upfront_wilson_ci_high": 0.596,
+    "dd_wilson_ci_low": 0.4815,
+    "dd_wilson_ci_high": 0.7414,
+    "mcnemar_dd_vs_cot_p": 0.823063,
+    "mcnemar_dd_vs_cot_cohens_g": 0.05,
+    "mcnemar_dd_vs_upfront_p": 0.061369,
+    "mcnemar_dd_vs_upfront_cohens_g": 0.2857,
+    "mcnemar_cot_vs_upfront_p": 0.055009,
+    "mcnemar_cot_vs_upfront_cohens_g": 0.2273,
+    "hallucination_rate_demand_driven": 0.1013,
+    "hallucination_ci_low": 0.0522,
+    "hallucination_ci_high": 0.1873,
+    "bridge_facts_total": 79,
+    "bridge_facts_not_in_gold": 8,
+    "extraction_f1_upfront": 0.61,
+    "extraction_precision_upfront": 0.61,
+    "extraction_recall_upfront": 0.61,
+    "extraction_f1_demand_driven": 0.74,
+    "extraction_precision_demand_driven": 0.74,
+    "extraction_recall_demand_driven": 0.74,
+    "path_found_rate_demand_driven": 0.92,
+    "path_found_rate_upfront": 0.74,
+    "avg_bridge_queries_per_example": 3.0,
+    "median_bridge_queries": 3.0,
+    "p90_bridge_queries": 3.0,
+    "max_bridge_queries": 3.0,
+    "provenance_coverage_rate": 1.0,
+    "avg_trace_steps": 1.98,
+    "cost_total_usd": 0.1005,
+    "cost_per_example_usd": 0.00201,
+    "cost_per_1000_examples_projection_usd": 2.01,
+    "latency_mean_s_cot": 2.127,
+    "latency_mean_s_upfront": 1.672,
+    "latency_mean_s_demand_driven": 4.292,
+    "n_dd_failures": 19.0,
+    "n_dd_failures_path_not_found": 4.0,
+    "n_dd_failures_wrong_composition": 15.0,
+    "n_examples": 50.0,
+    "n_hops_unique": 1.0
+  },
+  "datasets": [
+    {
+      "dataset": "CLUTRR kinship reasoning",
+      "examples": [
+        {
+          "input": "Story: [Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.... | Query: relationship from Herman to Rosalee",
+          "output": "daughter-in-law",
+          "predict_cot_baseline": "daughter-in-law",
+          "predict_upfront_baseline": "daughter-in-law",
+          "predict_demand_driven": "daughter-in-law",
+          "eval_cot_correct": 1.0,
+          "eval_upfront_correct": 1.0,
+          "eval_demand_driven_correct": 1.0,
+          "eval_n_hops": 2.0,
+          "eval_bridge_queries": 3.0,
+          "eval_path_found_dd": 1.0,
+          "eval_path_found_upfront": 1.0,
+          "eval_auditability": 1.0,
+          "eval_latency_cot_s": 1.93,
+          "eval_latency_upfront_s": 1.36,
+          "eval_latency_dd_s": 3.44,
+          "eval_trace_steps": 2.0,
+          "metadata_id": "00eabf71-62a0-446b-9c7d-df3896af0eb2",
+          "metadata_n_hops": "2",
+          "metadata_task_name": "task_1.2"
+        },
+        {
+          "input": "Story: [Stephanie] and her brother [Herman] are playing the opening game. [Herman]'s son [Guy] is going to watch them.... | Query: relationship from Stephanie to Guy",
+          "output": "nephew",
+          "predict_cot_baseline": "aunt",
+          "predict_upfront_baseline": "nephew",
+          "predict_demand_driven": "nephew",
+          "eval_cot_correct": 0.0,
+          "eval_upfront_correct": 1.0,
+          "eval_demand_driven_correct": 1.0,
+          "eval_n_hops": 2.0,
+          "eval_bridge_queries": 3.0,
+          "eval_path_found_dd": 1.0,
+          "eval_path_found_upfront": 1.0,
+          "eval_auditability": 1.0,
+          "eval_latency_cot_s": 1.81,
+          "eval_latency_upfront_s": 2.03,
+          "eval_latency_dd_s": 3.47,
+          "eval_trace_steps": 2.0,
+          "metadata_id": "73e7b44f-3a09-40af-bea8-5092dc333d27",
+          "metadata_n_hops": "2",
+          "metadata_task_name": "task_1.2"
+        },
+        {
+          "input": "Story: [Constance] adores her daughter [Mary]. [Mary] loves her very much, too. [Constance] and her daughter [Kelly] went to church. They were both very religious.... | Query: relationship from Mary t...",
+          "output": "granddaughter",
+          "predict_cot_baseline": "sister",
+          "predict_upfront_baseline": "sister",
+          "predict_demand_driven": "sister",
+          "eval_cot_correct": 0.0,
+          "eval_upfront_correct": 0.0,
+          "eval_demand_driven_correct": 0.0,
+          "eval_n_hops": 2.0,
+          "eval_bridge_queries": 3.0,
+          "eval_path_found_dd": 1.0,
+          "eval_path_found_upfront": 1.0,
+          "eval_auditability": 1.0,
+          "eval_latency_cot_s": 1.72,
+          "eval_latency_upfront_s": 1.31,
+          "eval_latency_dd_s": 4.23,
+          "eval_trace_steps": 2.0,
+          "metadata_id": "f95a9289-1739-48b8-94cd-9fa9860a866b",
+          "metadata_n_hops": "2",
+          "metadata_task_name": "task_1.2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Demand-Driven Neuro-Symbolic Kinship Reasoning on CLUTRR",
+  "layman_summary": "Reads family stories, builds logical rules, and asks targeted AI questions only when a proof gets stuck—like a detective filling gaps on demand—rather than extracting everything upfront, reducing errors with a full reasoning audit trail.",
+  "summary": "This experiment implements and evaluates a proof-failure-triggered demand-driven neuro-symbolic reasoning pipeline on the CLUTRR kinship reasoning benchmark. The system (1) extracts atomic kinship facts from story text via LLM, (2) runs a Python backward-chaining inference engine (simulating Prolog's meta-interpreter), (3) when proof search fails due to missing facts, triggers targeted 'bridge queries' to the LLM asking specifically about the missing entity's relationships, (4) asserts acquired bridge facts into the KB and retries proof, and (5) composes the found reasoning chain into the final answer with full provenance annotations.\n\nThree methods are compared on 50 CLUTRR examples (2-hop kinship chains):\n- CoT Baseline: direct LLM chain-of-thought (66% accuracy)\n- Upfront Extraction Baseline: extract all facts upfront then do symbolic chaining (46% accuracy)\n- Demand-Driven Our Method: targeted bridge queries on proof failure (62% accuracy)\n\nKey findings:\n- Demand-driven achieves +16 percentage points over upfront extraction baseline\n- Demand-driven extraction F1=0.74 vs upfront F1=0.61 (bridge queries are more targeted)\n- Hallucination rate: 10.1% of bridge facts not in gold (vs upfront which produces many wrong derived relations)\n- Average bridge queries per example: 3.0 (well under feasibility limit of 50)\n- Path found rate: 92% for demand-driven vs 74% for upfront\n- Auditability: 100% of reasoning steps annotated with provenance (document or LLM bridge)\n\nThe experiment uses claude-haiku-4-5 via OpenRouter. Total cost: $0.10 for 50 examples. The symbolic backbone is implemented as a pure Python BFS over a dynamic knowledge base with kinship composition rules, with LLM called for path composition when the rule table is insufficient.\n\nFiles produced: method.py (full pipeline), method_out.json (50-example results with per-example traces, accuracy metrics, hallucination audit, extraction precision/recall), analyze.py (post-hoc analysis), per_example_results.json (detailed per-example data with proof traces).",
+  "out_expected_files": {
+    "script": "method.py",
+    "full_output": "full_method_out.json",
+    "mini_output": "mini_method_out.json",
+    "preview_output": "preview_method_out.json"
+  },
+  "upload_ignore_regexes": [
+    "(^|/)data/full_",
+    "(^|/)per_example_results\\.json",
+    "(^|/)\\.venv/"
+  ]
+}

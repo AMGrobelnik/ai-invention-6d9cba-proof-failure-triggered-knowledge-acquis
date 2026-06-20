@@ -1,0 +1,50 @@
+[
+  {
+    "id": "00eabf71-62a0-446b-9c7d-df3896af0eb2",
+    "story": "[Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.",
+    "query": "('Herman', 'Rosalee')",
+    "target": 9,
+    "target_text": "daughter-in-law",
+    "clean_story": "[Herman] asked his son, [James], to go grocery shopping for him. [James] was busy and sent his wife, [Rosalee], instead.",
+    "proof_state": "[{('Herman', 'daughter-in-law', 'Rosalee'): [('Herman', 'son', 'James'), ('James', 'wife', 'Rosalee')]}]",
+    "f_comb": "son-wife",
+    "task_name": "task_1.2",
+    "story_edges": "[(0, 1), (1, 2)]",
+    "edge_types": "['son', 'wife']",
+    "query_edge": "(0, 2)",
+    "genders": "Herman:male,James:male,Rosalee:female",
+    "task_split": "train"
+  },
+  {
+    "id": "73e7b44f-3a09-40af-bea8-5092dc333d27",
+    "story": "[Stephanie] and her brother [Herman] are playing the opening game. [Herman]'s son [Guy] is going to watch them.",
+    "query": "('Stephanie', 'Guy')",
+    "target": 14,
+    "target_text": "nephew",
+    "clean_story": "[Stephanie] and her brother [Herman] are playing the opening game. [Herman]'s son [Guy] is going to watch them.",
+    "proof_state": "[{('Stephanie', 'nephew', 'Guy'): [('Stephanie', 'brother', 'Herman'), ('Herman', 'son', 'Guy')]}]",
+    "f_comb": "brother-son",
+    "task_name": "task_1.2",
+    "story_edges": "[(0, 1), (1, 2)]",
+    "edge_types": "['brother', 'son']",
+    "query_edge": "(0, 2)",
+    "genders": "Stephanie:female,Herman:male,Guy:male",
+    "task_split": "train"
+  },
+  {
+    "id": "f95a9289-1739-48b8-94cd-9fa9860a866b",
+    "story": "[Constance] adores her daughter [Mary]. [Mary] loves her very much, too. [Constance] and her daughter [Kelly] went to church. They were both very religious.",
+    "query": "('Mary', 'Kelly')",
+    "target": 11,
+    "target_text": "granddaughter",
+    "clean_story": "[Constance] adores her daughter [Mary]. [Mary] loves her very much, too. [Constance] and her daughter [Kelly] went to church. They were both very religious.",
+    "proof_state": "[{('Mary', 'granddaughter', 'Kelly'): [('Mary', 'daughter', 'Constance'), ('Constance', 'daughter', 'Kelly')]}]",
+    "f_comb": "daughter-daughter",
+    "task_name": "task_1.2",
+    "story_edges": "[(0, 1), (1, 2)]",
+    "edge_types": "['daughter', 'daughter']",
+    "query_edge": "(0, 2)",
+    "genders": "Mary:female,Constance:female,Kelly:female",
+    "task_split": "train"
+  }
+]

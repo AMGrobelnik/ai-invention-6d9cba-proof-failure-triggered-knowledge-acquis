@@ -1,0 +1,86 @@
+{
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "Document: All rabbits have fur\nSome pets are rabbits.\n\nQuery: Is the following true? Some pets do not have fur.",
+          "output": "Unknown",
+          "metadata_source_dataset": "folio",
+          "metadata_multi_hop_depth": 2,
+          "metadata_example_id": "698",
+          "predict_cot": "False",
+          "predict_upfront_extraction_only": "False",
+          "predict_upfront_extraction_composition": "False",
+          "predict_entity_centric": "Unknown",
+          "predict_demand_driven": "Unknown"
+        },
+        {
+          "input": "Document: No television stars are certified public accountants.\nAll certified public accountants have good business sense.\n\nQuery: Is the following true? All television stars have good business sense.",
+          "output": "Unknown",
+          "metadata_source_dataset": "folio",
+          "metadata_multi_hop_depth": 2,
+          "metadata_example_id": "708",
+          "predict_cot": "Unknown",
+          "predict_upfront_extraction_only": "Unknown",
+          "predict_upfront_extraction_composition": "Unknown",
+          "predict_entity_centric": "Unknown",
+          "predict_demand_driven": "Unknown"
+        },
+        {
+          "input": "Document: All Senate Republicans are elected officials.\nSome elected officials are not conservatives.\n\nQuery: Is the following true? Some conservatives are not Senate Republicans.",
+          "output": "Unknown",
+          "metadata_source_dataset": "folio",
+          "metadata_multi_hop_depth": 2,
+          "metadata_example_id": "709",
+          "predict_cot": "Unknown",
+          "predict_upfront_extraction_only": "Unknown",
+          "predict_upfront_extraction_composition": "Unknown",
+          "predict_entity_centric": "Unknown",
+          "predict_demand_driven": "Unknown"
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Context: Charlie is young. Eric is round. Eric is kind. Eric is green. Eric is big. Harry is cold. Harry is blue. If someone is kind and rough then they are big. If someone is round and rough and gree...",
+          "output": "not entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_multi_hop_depth": 0,
+          "metadata_example_id": "100",
+          "predict_cot": "not entailment",
+          "predict_upfront_extraction_only": "not entailment",
+          "predict_upfront_extraction_composition": "not entailment",
+          "predict_entity_centric": "not entailment",
+          "predict_demand_driven": "not entailment"
+        },
+        {
+          "input": "Context: Charlie is red. Charlie is blue. Dave is rough. Dave is green. Eric is rough. Harry is rough. Harry is green. Harry is blue. If someone is big and red and round then they are green. If someon...",
+          "output": "entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_multi_hop_depth": 0,
+          "metadata_example_id": "101",
+          "predict_cot": "not entailment",
+          "predict_upfront_extraction_only": "not entailment",
+          "predict_upfront_extraction_composition": "not entailment",
+          "predict_entity_centric": "not entailment",
+          "predict_demand_driven": "not entailment"
+        },
+        {
+          "input": "Context: Dave is young. Dave is kind. Dave is big. Eric is rough. Eric is kind. Eric is blue. Fred is rough. Harry is round. Harry is cold. Harry is big. If someone is kind then they are big. If someo...",
+          "output": "entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_multi_hop_depth": 0,
+          "metadata_example_id": "102",
+          "predict_cot": "not entailment",
+          "predict_upfront_extraction_only": "not entailment",
+          "predict_upfront_extraction_composition": "not entailment",
+          "predict_entity_centric": "not entailment",
+          "predict_demand_driven": "not entailment"
+        }
+      ]
+    }
+  ]
+}

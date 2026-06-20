@@ -1,0 +1,98 @@
+{
+  "datasets": [
+    {
+      "dataset": "folio",
+      "examples": [
+        {
+          "input": "Document: All people who regularly drink coffee are dependent on caffeine.\nPeople regularly drink coffee, or they don't want to be addicted to caffeine, or both.\nNo one who doesn't want to be addicted...",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_reasoning_type": "first_order_logic",
+          "metadata_split": "train",
+          "metadata_story_id": "406",
+          "metadata_example_id": "1126",
+          "metadata_n_atomic_facts": 5,
+          "metadata_n_fol_steps": 5,
+          "metadata_multi_hop_depth": 5,
+          "metadata_premises_fol": "∀x (DrinkRegularly(x, coffee) → IsDependentOn(x, caffeine))\n∀x (DrinkRegularly(x, coffee)  ∨ (¬WantToBeAddictedTo(x, caffeine)))\n∀x (¬WantToBeAddictedTo(x, caffeine) → ¬AwareThatDrug(x, caffeine))\n¬(S...",
+          "metadata_conclusion_fol": "¬WantToBeAddictedTo(rina, caffeine) ∨ (¬AwareThatDrug(rina, caffeine))",
+          "metadata_conclusion": "Rina doesn't want to be addicted to caffeine or is unaware that caffeine is a drug.",
+          "metadata_task_type": "logical_entailment"
+        },
+        {
+          "input": "Document: All people who regularly drink coffee are dependent on caffeine.\nPeople regularly drink coffee, or they don't want to be addicted to caffeine, or both.\nNo one who doesn't want to be addicted...",
+          "output": "True",
+          "metadata_source_dataset": "folio",
+          "metadata_reasoning_type": "first_order_logic",
+          "metadata_split": "train",
+          "metadata_story_id": "406",
+          "metadata_example_id": "1127",
+          "metadata_n_atomic_facts": 5,
+          "metadata_n_fol_steps": 5,
+          "metadata_multi_hop_depth": 5,
+          "metadata_premises_fol": "∀x (DrinkRegularly(x, coffee) → IsDependentOn(x, caffeine))\n∀x (DrinkRegularly(x, coffee)  ∨ (¬WantToBeAddictedTo(x, caffeine)))\n∀x (¬WantToBeAddictedTo(x, caffeine) → ¬AwareThatDrug(x, caffeine))\n¬(S...",
+          "metadata_conclusion_fol": "¬WantToBeAddictedTo(rina, caffeine) ⊕ ¬AwareThatDrug(rina, caffeine)",
+          "metadata_conclusion": "Rina eith doesn't want to be addicted to caffeine or is unaware that caffeine is a drug.",
+          "metadata_task_type": "logical_entailment"
+        },
+        {
+          "input": "Document: All people who regularly drink coffee are dependent on caffeine.\nPeople regularly drink coffee, or they don't want to be addicted to caffeine, or both.\nNo one who doesn't want to be addicted...",
+          "output": "False",
+          "metadata_source_dataset": "folio",
+          "metadata_reasoning_type": "first_order_logic",
+          "metadata_split": "train",
+          "metadata_story_id": "406",
+          "metadata_example_id": "1128",
+          "metadata_n_atomic_facts": 5,
+          "metadata_n_fol_steps": 5,
+          "metadata_multi_hop_depth": 5,
+          "metadata_premises_fol": "∀x (DrinkRegularly(x, coffee) → IsDependentOn(x, caffeine))\n∀x (DrinkRegularly(x, coffee)  ∨ (¬WantToBeAddictedTo(x, caffeine)))\n∀x (¬WantToBeAddictedTo(x, caffeine) → ¬AwareThatDrug(x, caffeine))\n¬(S...",
+          "metadata_conclusion_fol": "DrinkRegularly(rina, coffee)  ⊕ IsUnawareThatCaffeineIsADrug(rina)",
+          "metadata_conclusion": "Rina either regularly drinks coffee or is unaware that caffeine is a drug.",
+          "metadata_task_type": "logical_entailment"
+        }
+      ]
+    },
+    {
+      "dataset": "ruletaker",
+      "examples": [
+        {
+          "input": "Context: Charlie is young. Eric is round. Eric is kind. Eric is green. Eric is big. Harry is cold. Harry is blue. If someone is kind and rough then they are big. If someone is round and rough and gree...",
+          "output": "not entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_reasoning_type": "rule_based_deduction",
+          "metadata_split": "train",
+          "metadata_config": "NatLang",
+          "metadata_multi_hop_depth": 0,
+          "metadata_n_facts": 7,
+          "metadata_n_rules": 7,
+          "metadata_task_type": "logical_entailment"
+        },
+        {
+          "input": "Context: Charlie is red. Charlie is blue. Dave is rough. Dave is green. Eric is rough. Harry is rough. Harry is green. Harry is blue. If someone is big and red and round then they are green. If someon...",
+          "output": "entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_reasoning_type": "rule_based_deduction",
+          "metadata_split": "train",
+          "metadata_config": "NatLang",
+          "metadata_multi_hop_depth": 0,
+          "metadata_n_facts": 8,
+          "metadata_n_rules": 6,
+          "metadata_task_type": "logical_entailment"
+        },
+        {
+          "input": "Context: Dave is young. Dave is kind. Dave is big. Eric is rough. Eric is kind. Eric is blue. Fred is rough. Harry is round. Harry is cold. Harry is big. If someone is kind then they are big. If someo...",
+          "output": "entailment",
+          "metadata_source_dataset": "ruletaker",
+          "metadata_reasoning_type": "rule_based_deduction",
+          "metadata_split": "train",
+          "metadata_config": "NatLang",
+          "metadata_multi_hop_depth": 0,
+          "metadata_n_facts": 10,
+          "metadata_n_rules": 7,
+          "metadata_task_type": "logical_entailment"
+        }
+      ]
+    }
+  ]
+}

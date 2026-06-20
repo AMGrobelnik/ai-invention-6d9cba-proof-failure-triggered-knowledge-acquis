@@ -1,0 +1,16 @@
+{"ts": 1781978848.3159957, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "ProSLM Prolog language model knowledge base incomplete", "count": 10}
+{"ts": 1781978849.8550277, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "CLUTRR benchmark kinship reasoning multi-hop", "count": 10}
+{"ts": 1781978851.4483237, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "RuleTaker benchmark logical reasoning symbolic", "count": 10}
+{"ts": 1781978853.1883655, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "neuro-symbolic reasoning LLM knowledge base 2025", "count": 10}
+{"ts": 1781978854.5979788, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "ILP inductive logic programming chain of thought", "count": 10}
+{"ts": 1781978855.9020565, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "hallucination detection LLM RAGAS SelfCheckGPT", "count": 10}
+{"ts": 1781978857.2842224, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "FOL first order logic Prolog conversion natural language", "count": 10}
+{"ts": 1781978858.8113256, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "Prolog meta-interpreter failure detection backtracking", "count": 10}
+{"ts": 1781978860.5261476, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "LLM confidence calibration self-reported uncertainty", "count": 10}
+{"ts": 1781978870.6086664, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "Elenchus dialogue knowledge base LLM reasoning", "count": 10}
+{"ts": 1781978872.0998933, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "LOGicalThought ergoAI symbolic reasoning", "count": 10}
+{"ts": 1781978873.588024, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "proof trace auditable reasoning provenance annotation", "count": 10}
+{"ts": 1781978874.789293, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "OpenCyc upper ontology common sense reasoning", "count": 10}
+{"ts": 1781978897.806811, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "RuleTaker dataset synthetic reasoning depth accuracy baseline", "count": 10}
+{"ts": 1781978899.5709093, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "SWI-Prolog meta-interpreter catch throw assert retract dynamic facts", "count": 10}
+{"ts": 1781978901.0767827, "tool": "aii_web_tools__search", "cost_usd": 0.001, "query": "natural language to FOL first order logic translation LLM fine-tuning", "count": 10}

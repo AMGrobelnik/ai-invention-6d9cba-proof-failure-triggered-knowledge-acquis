@@ -1,0 +1,20 @@
+{
+  "title": "FOLIO and RuleTaker Logical Reasoning Benchmark Datasets",
+  "layman_summary": "Collects FOLIO (expert FOL annotations, 1,204 examples) and RuleTaker (rule-based deduction, 50k sampled) into a unified schema for evaluating neuro-symbolic FOL translation pipelines.",
+  "summary": "Two logical reasoning datasets are acquired from HuggingFace and normalized to the unified exp_sel_data_out schema. FOLIO (tasksource/folio, 1,204 examples, 1,702 HF downloads, Han et al. 2022 Yale) provides expert-annotated first-order logic formulas in `premises-FOL` and `conclusion-FOL` fields, making it the only benchmark with gold FOL ground-truth for directly evaluating FOL translation accuracy; labels are True/False/Unknown. RuleTaker (tasksource/ruletaker, 707,935 total rows, 50,000 sampled stratified across 8 depth variants from depth-0 through NatLang, Clark et al. IJCAI 2020 AllenAI) is the canonical rule-based logical deduction benchmark with entailment/not_entailment labels and multi-hop depth up to 5+. Both datasets are fully synthetic/semi-synthetic ensuring ground-truth completeness. The unified schema maps each row to: input (document + query concatenated as natural language prompt), output (answer label), plus metadata_* fields including metadata_multi_hop_depth, metadata_reasoning_type, metadata_config (depth variant), metadata_premises_fol / metadata_conclusion_fol (FOLIO-specific gold FOL), metadata_n_facts, metadata_n_rules, metadata_task_type. Total: 51,204 examples. FOLIO is ideal for measuring FOL translation precision/recall against gold FOL annotations; RuleTaker provides large-scale multi-hop deduction evaluation with controlled depth complexity. The full_data_out.json is 47MB (under 100MB limit, no splitting needed). Schema validation passed (exp_sel_data_out format).",
+  "out_expected_files": {
+    "script": "data.py",
+    "datasets": [
+      {
+        "full": ["full_data_out.json"],
+        "mini": "mini_data_out.json",
+        "preview": "preview_data_out.json"
+      }
+    ]
+  },
+  "upload_ignore_regexes": [
+    "(^|/)temp/",
+    "(^|/)\\.venv/",
+    "(^|/)logs/"
+  ]
+}

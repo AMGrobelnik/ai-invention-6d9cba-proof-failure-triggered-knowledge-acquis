@@ -1,0 +1,138 @@
+{
+  "title": "Neuro-Symbolic Text Reasoning Systems: SOTA Landscape and Proof-Failure-Triggered Knowledge Acquisition",
+  "layman_summary": "This survey examines existing systems that combine LLMs with logical reasoning (like Prolog), identifies why they don't automatically fix incomplete knowledge during reasoning, and provides a roadmap for implementing systems that dynamically query LLMs when symbolic reasoning fails.",
+  "summary": "This comprehensive research artifact surveys the current landscape of neuro-symbolic text reasoning systems and establishes a foundation for implementing proof-failure-triggered LLM-assisted knowledge acquisition. Key findings: (1) Existing systems (ProSLM, LOGicalThought, ILP-CoT, Elenchus) employ upfront knowledge extraction without mid-proof failure recovery—representing a critical gap. (2) CLUTRR and RuleTaker benchmarks show 25-30 percentage point accuracy gaps between neural and symbolic approaches, with multi-hop reasoning failing sharply beyond depth 3-4. (3) SWI-Prolog meta-interpreter failure interception is technically feasible using catch/throw and clause/2 introspection, with selective interception keeping overhead manageable. (4) Hallucination measurement via SelfCheckGPT-style consistency checking (5 samples, ~0.8+ confidence estimates) provides practical confidence scores for bridge facts. (5) Auditable proof traces with confidence, source provenance, document spans, and trigger subgoals are achievable via directed acyclic graph representation. The survey provides reference pseudocode for four core modules: failure interception meta-interpreter, subgoal-to-question templating, confidence scoring, and proof trace construction. Critical gaps identified: (a) no automated mid-proof recovery in SOTA, (b) missing per-fact hallucination measurement, (c) incomplete provenance annotation, and (d) no scoped, closed-form bridge queries. Follow-up research must evaluate optimal confidence thresholds, per-fact hallucination correlation with LLM confidence, token/latency overhead, and proof trace human readability on domain-specific benchmarks (kinship reasoning on CLUTRR, synthetic multi-step proofs on RuleTaker).",
+  "out_expected_files": {
+    "output": "research_out.json"
+  },
+  "upload_ignore_regexes": [],
+  "answer": "## Current State of Neuro-Symbolic Text Reasoning Systems\n\nThe neuro-symbolic reasoning landscape comprises several distinct approaches to combining Large Language Models (LLMs) with symbolic reasoning engines, each addressing different aspects of knowledge integration and logical inference.\n\n### Existing Systems and Their Approaches\n\n**ProSLM (arXiv:2409.11589)** represents a domain-specific knowledge base approach where LLMs serve pre-proof and post-proof roles [1]. The system combines Prolog for symbolic reasoning with LLM integration for context gathering and validation [1]. However, it handles incomplete knowledge bases reactively through validation failure rather than proactively querying LLMs during proof construction [1]. This means if a required fact is missing during logical reasoning, the system fails silently rather than attempting to recover by querying the LLM.\n\n**LOGicalThought (arXiv:2510.01530)** targets high-assurance reasoning in critical domains (law, medicine) using advanced logical languages with dual-context representation: symbolic graph context and logic-based context [2]. It demonstrates significant improvements (+11.84% overall, +13.2% on defeasible reasoning) by constructing compact grounded evaluations from guidelines [2]. However, like ProSLM, it does not intercept reasoning failures dynamically or inject knowledge mid-proof.\n\n**ILP-CoT (arXiv:2509.21874)** bridges Inductive Logic Programming with Multimodal LLMs for abductive rule induction [3]. Its key insight is that MLLMs propose structure-correct rules even under hallucinations, which ILP systems can then rectify through formal reasoning [3]. The workflow proceeds: MLLM proposes rules → ILP auto-builds search spaces → ILP outputs verified rules [3]. This represents early-stage LLM participation (rule structure proposal) but does not address mid-proof fact recovery.\n\n**Elenchus (arXiv:2603.06974)** takes the most interactive approach via prover-skeptic dialogue for knowledge base construction grounded in inferentialist semantics [4]. An expert develops commitments through dialogue with an LLM opponent that proposes tensions (claimed incoherencies), which the expert resolves [4]. The LLM serves as a defeasible derivability oracle whose unreliability is structurally contained by expert authority [4]. This is closest to demand-driven recovery but operates at KB construction time, not proof time.\n\n### Critical Gap: Proof-Failure-Triggered Querying\n\nThe central gap across all existing systems is the **absence of automated mid-proof failure recovery**. No current SOTA system systematically: (1) detects when a subgoal fails during proof search due to missing facts, (2) automatically generates a natural-language query for that subgoal, (3) queries an LLM for the missing fact, (4) injects it into the knowledge base with confidence and provenance metadata, and (5) resumes proof search. This represents a distinct technical challenge and opportunity for improving completeness in neuro-symbolic reasoning.\n\n### Benchmark Performance Baselines\n\n**CLUTRR (arXiv:1908.06177)** is a semi-synthetic kinship reasoning benchmark requiring both extraction of explicit relationships and inference of logical rules [5]. The benchmark precisely measures systematic generalization by testing on held-out combinations of logical rules and robustness by adding curated noise facts [5]. Dataset composition: stories with kinship relations of depth k=2–6; human performance baseline: >70% accuracy for k≤3, but only 40-50% for k>3 [5]. \n\nKey findings on CLUTRR: Graph Attention Networks with symbolic input achieve 99% on clean data but drop to ~70% with noise; BERT and other NLU models achieve substantially lower accuracy and fail to generalize to unseen rule combinations [5]. This represents a 25-30 percentage point gap between symbolic and purely neural approaches on the same task.\n\n**RuleTaker (Morishita et al., ICML 2023)** is a synthetically generated benchmark of multistep deductive proofs written in natural language [6]. Each problem (dis-)proves a fact through rule application at depths 1-5. Critical finding: Transformer baselines reach 90% accuracy at depth ≤4 but drop sharply below 70% at depth 5 [6]. ProofWriter with abstraction mechanisms achieves 85-90% at depths 4-5, indicating that compositionality and systematicity break down rapidly at deeper reasoning depths [6].\n\n### Hallucination Detection and Confidence Measurement\n\n**SelfCheckGPT (Manakul et al., EMNLP 2023)** provides a practical zero-resource hallucination detection mechanism [12]. Core insight: if an LLM has genuine knowledge of a fact, multiple stochastic samples will produce similar, consistent responses; for hallucinated facts, samples diverge and contradict [12]. Sentence-level detection achieves higher AUC-PR than grey-box baselines [12].\n\n**RAGAS framework** measures faithfulness as the fraction of LLM-generated claims supported by retrieval context [11]. Literature reports typical hallucination rates of 20-50% for pure chain-of-thought reasoning on complex tasks [11].\n\n**LLM confidence calibration** remains miscalibrated across models: LLMs systematically assign high confidence to ~30-40% of incorrect statements [13]. Practical methods for bridge fact querying should employ consistency-based confidence (SelfCheckGPT-style sampling with N=5) rather than self-reported confidence scores.\n\n### Prolog Meta-Interpreter Failure Interception\n\nProlog's execution model offers four observable ports: Call, Exit, Redo, and Fail [8]. Meta-interpreters reify backward chaining, making execution explicit through clause/2 introspection [8]. A subgoal fails if either: (1) no matching clause exists (incomplete KB), or (2) all clauses fail after unification [9].\n\nKey technical feasibility: SWI-Prolog's catch/3 and throw/1 predicates enable exception-based failure interception [10]. Dynamic predicates via assert/retract can inject LLM-supplied facts; the Logical Update View ensures in-progress queries are not affected [10]. Selective interception (only on predicates marked for LLM recovery) keeps overhead manageable.\n\n### Proof Trace Auditability and Provenance\n\nExecution provenance is the typed graph of agent execution (nodes=subgoals/facts, edges=clause applications); evidence tracing is its projection onto evidence-support relations [14]. Essential metadata per bridge fact: source type (extraction vs. LLM), confidence score (0-1), document span (char offsets), timestamp, triggering subgoal, and LLM model used [14].\n\nOptimal representation: Directed Acyclic Graph (DAG) where nodes are facts/subgoals, edges represent clause applications, and metadata is attached to nodes. This enables backward traversal to answer \"which facts support the final answer?\" and filtering queries like \"which LLM-generated facts appear in the proof chain?\"\n\n### Natural Language to FOL/Prolog Conversion\n\nFine-tuned LLMs now approach this task with reasonable accuracy [15]. Code4Logic (arXiv:2025.naacl-long.547) uses code snippets as an intermediate bridge representation [15]. Key challenges: quantifier scope (\"some X for all Y\" ambiguity), implicit universalization (\"animals breathe\"), and modal operators (\"can\", \"must\") [15].\n\n**OpenCyc as grounding:** The largest common-sense KB provides upper-level taxonomy and predicate library [16]. Integration is optional but valuable for grounding domain predicates in high-level concepts; trade-off is increased KB size and reasoning latency.\n\n## Gaps That Proof-Failure-Triggered Querying Addresses\n\n| Gap | Current Systems | Proposed Approach |\n|-----|-----------------|------------------|\n| Mid-proof recovery | Silent failure on missing facts | Automated LLM query on failed subgoals |\n| Per-fact hallucination measurement | None; only overall accuracy reported | SelfCheckGPT consistency scoring per bridge fact |\n| Provenance tracking | Minimal or dialogue-only | Full DAG with confidence, source, span, trigger |\n| Query scoping | N/A (no mid-proof queries) | Closed-form yes/no questions: \"Is X the father of Y based on the text?\" |\n| Auditability | Limited (ProSLM validation only) | Reconstructible proof trace with human-readable annotations |\n\n## Technical Feasibility and Reference Implementation\n\nFour core modules are required:\n\n**1. Failure Interception Meta-Interpreter:** Using SWI-Prolog's catch/throw and clause/2, wrap subgoal resolution to detect no-matching-clause failures. On failure, check if predicate is marked for LLM recovery; if so, invoke LLM query module [8, 10].\n\n**2. Subgoal-to-Question Templating:** Domain-specific predicates (e.g., father/2, mother/2) map to natural-language questions via format strings: \"Is ~w the father of ~w based on the document?\" [details in research_report.md §8.3].\n\n**3. Confidence Scoring (SelfCheckGPT-Style):** Sample N=5 LLM responses to same question; measure consistency. Confidence = fraction of samples agreeing; use only if ≥0.75 confidence to inject fact [12].\n\n**4. Proof Trace DAG Construction:** Allocate node IDs for each subgoal; record metadata (goal, source, confidence, doc_span, timestamp). Build edges for clause applications. Export as JSON for auditability [14].\n\nReference pseudocode for all four modules is provided in research_report.md §8.3.\n\n## Open Research Questions for Experiment Design\n\n1. **Optimal confidence thresholds:** What LLM confidence level minimizes hallucination while maintaining coverage? Is 0.75 conservative enough, or does it vary by domain [details in §9]?\n\n2. **Hallucination correlation:** How well do SelfCheckGPT consistency scores predict actual correctness of injected facts on CLUTRR/RuleTaker?\n\n3. **Overhead analysis:** What is the token cost and latency of proof-failure-triggered querying (per failed subgoal) vs. upfront extraction? Does scalability hold for 3000-char documents?\n\n4. **Comparison to dense extraction:** Does demand-driven querying outperform a simpler baseline that pre-extracts all possible bridge facts via a single LLM call?\n\n5. **Proof trace readability:** Can end-users audit and debug proof traces from demand-driven querying? Comparison to upfront-extraction traces needed.\n\n## Success Metrics and Baseline Comparisons\n\n**Primary metrics:** Accuracy per hop length (2-hop through 5-hop), robustness score (accuracy under noise injection), hallucination rate (% bridge facts contradicted by explicit text).\n\n**Baselines:** Pure LLM CoT (no symbolic reasoning), upfront KB extraction + Prolog (all facts pre-extracted), symbolic-only Prolog (upper bound on closed-world accuracy), and ProSLM-style validation (post-hoc, not demand-driven).\n\nTarget benchmarks for execution: CLUTRR (kinship reasoning; straightforward bridge predicates) and RuleTaker (synthetic multi-step proofs; depth-controlled complexity).\n",
+  "sources": [
+    {
+      "index": 1,
+      "url": "https://arxiv.org/abs/2409.11589",
+      "title": "ProSLM: A Prolog Synergized Language Model for Explainable Domain Specific Knowledge Based Question Answering",
+      "summary": "Framework combining Prolog symbolic reasoning with LLM integration for domain-specific QA. Two capabilities: context gathering via Prolog queries and validation via LLM grounding. Handles incomplete KBs through validation failure, not mid-proof recovery. Accepted at NeSy 2024."
+    },
+    {
+      "index": 2,
+      "url": "https://arxiv.org/abs/2510.01530",
+      "title": "LOGicalThought: Logic-Based Ontological Grounding of LLMs for High-Assurance Reasoning",
+      "summary": "Neurosymbolic system using advanced logical language (ErgoAI) with dual symbolic graph and logic-based context. Targets high-assurance domains (law, medicine). Improvements: +11.84% overall, +13.2% on defeasible reasoning. Uses defeasible/non-monotonic logic for exceptions and negation."
+    },
+    {
+      "index": 3,
+      "url": "https://arxiv.org/abs/2509.21874",
+      "title": "Abductive Logical Rule Induction by Bridging Inductive Logic Programming and Multimodal Large Language Models (ILP-CoT)",
+      "summary": "Bridges ILP with MLLMs for abductive rule induction. MLLMs propose structure-correct rules despite hallucinations; ILP rectifies using formal reasoning. Workflow: MLLM proposal → ILP search space construction → verified rules. No mid-proof fact querying."
+    },
+    {
+      "index": 4,
+      "url": "https://arxiv.org/abs/2603.06974",
+      "title": "Elenchus: Generating Knowledge Bases from Prover-Skeptic Dialogues",
+      "summary": "Dialogue-based KB construction grounded in inferentialist semantics. Expert develops commitments through prover-skeptic dialogue with LLM opponent. LLM proposes tensions (incoherencies); expert resolves via retraction/refinement. Closest to demand-driven but operates at KB construction time, not proof time."
+    },
+    {
+      "index": 5,
+      "url": "https://arxiv.org/abs/1908.06177",
+      "title": "CLUTRR: A Diagnostic Benchmark for Inductive Reasoning from Text",
+      "summary": "Semi-synthetic kinship reasoning benchmark for testing systematic generalization and robustness. Stories require extracting relationships and inferring logical rules (transitivity, symmetry). Depths k=2-6. Human baseline: >70% for k≤3, 40-50% for k>3. Graph Attention Network achieves 99% clean / ~70% noisy; BERT substantially lower."
+    },
+    {
+      "index": 6,
+      "url": "https://proceedings.mlr.press/v202/morishita23a/morishita23a.pdf",
+      "title": "Learning Deductive Reasoning from Synthetic Corpus based on Knowledge Graphs",
+      "summary": "RuleTaker benchmark: synthetically generated multistep deductive proofs in natural language. Transformer baselines reach 90% accuracy at depth ≤4, drop sharply below 70% at depth 5. ProofWriter with abstraction: 85-90% at depths 4-5. Demonstrates breakdown of compositionality at depth>4."
+    },
+    {
+      "index": 7,
+      "url": "https://www.emergentmind.com/topics/multi-hop-question-answering-qa-benchmarks",
+      "title": "Multi-hop QA Benchmarks Overview",
+      "summary": "Survey of standard evaluation metrics for multi-hop reasoning: Exact Match (EM), F1 scores, per-hop accuracy, step-level evaluation (necessity/sufficiency probes), and atomic fact precision/recall. Applicable across CLUTRR, RuleTaker, and similar benchmarks."
+    },
+    {
+      "index": 8,
+      "url": "https://www.metalevel.at/acomip/",
+      "title": "A Couple of Meta-interpreters in Prolog",
+      "summary": "Foundational reference on Prolog meta-interpreters. Explains clause/2 introspection, reification of backtracking, observable failure ports (Call, Exit, Redo, Fail). Shows how to make conjunction and failure handling explicit. Core technique for failure interception."
+    },
+    {
+      "index": 9,
+      "url": "https://www.complang.tuwien.ac.at/ulrich/prolog_misc/acomip.html",
+      "title": "Meta-Interpreters in Prolog (Vienna Version)",
+      "summary": "Detailed meta-interpreter patterns. Covers reifying failure, handling choice points, detecting no-matching-clause vs. failed unification. Provides low-overhead interception techniques using clause/2."
+    },
+    {
+      "index": 10,
+      "url": "https://www.swi-prolog.org/pldoc/man?section=dynpreds",
+      "title": "SWI-Prolog: Managing Dynamic Predicates",
+      "summary": "Official documentation for assert/retract, catch/throw, and Logical Update View. Dynamic predicates via assertz/retract support runtime KB modification. Catch/throw enables exception-based failure handling. LUV ensures in-progress queries unaffected by assertions."
+    },
+    {
+      "index": 11,
+      "url": "https://cleanlab.ai/blog/rag-tlm-hallucination-benchmarking/",
+      "title": "Benchmarking Hallucination Detection Methods in RAG",
+      "summary": "Comparative evaluation of RAGAS, G-eval, DeepEval, TLM hallucination detectors across 4 RAG datasets. RAGAS faithfulness metric: fraction of claims grounded in context. Typical hallucination rates 20-50% for pure CoT on complex reasoning."
+    },
+    {
+      "index": 12,
+      "url": "https://aclanthology.org/2023.emnlp-main.557/",
+      "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large Language Models",
+      "summary": "Sampling-based consistency checking for hallucination detection. Hallucinated facts produce divergent samples; truthful facts produce consistent samples. No external database required. Higher AUC-PR than grey-box baselines. Practical for per-fact confidence estimation via N=5 samples."
+    },
+    {
+      "index": 13,
+      "url": "https://openreview.net/forum?id=pZs4hhemXc",
+      "title": "Calibrating Verbalized Confidence with Self-Generated Distractors",
+      "summary": "LLM confidence calibration study. Finds systematic miscalibration: models assign high confidence to 30-40% of incorrect statements. Proposes distance-aware calibration and structured reasoning approaches. Recommends confidence-based gating for high-stakes applications."
+    },
+    {
+      "index": 14,
+      "url": "https://arxiv.org/abs/2606.04990",
+      "title": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+      "summary": "Comprehensive survey on provenance tracking in LLM agents. Defines execution provenance as typed graph (nodes=subgoals/facts, edges=clause applications). Evidence tracing projects onto evidence-support relations. Taxonomy covers trace sources, units, relations, granularity, representation forms, and trust functions."
+    },
+    {
+      "index": 15,
+      "url": "https://aclanthology.org/2025.naacl-long.547/",
+      "title": "Few-Shot Natural Language to First-Order Logic Translation via Code4Logic",
+      "summary": "NL-to-FOL translation using code snippets as intermediate representation bridge. In-context learning approach. Addresses quantifier scope, implicit universalization, and modal operator challenges. Outperforms zero-shot baselines on diverse linguistic patterns."
+    },
+    {
+      "index": 16,
+      "url": "https://www.qrg.northwestern.edu/papers/Files/QRG_Dist_Files/QRG_2023/ForbusQR2023.pdf",
+      "title": "Building Domain Theories for Commonsense Reasoning from the OpenCyc Knowledge Base",
+      "summary": "OpenCyc documentation and usage patterns. Largest common-sense KB with upper-level concept taxonomy (agent, event, physical object). Provides microtheories, modal contexts, quantifiers. Trade-off: grounding + completeness vs. KB size and latency."
+    },
+    {
+      "index": 17,
+      "url": "https://github.com/allenai/ruletaker",
+      "title": "RuleTaker Dataset and Tools",
+      "summary": "Open-source implementation of RuleTaker benchmark. Tools for generating theories, assertions, and evaluation. Enables reproduction of SOTA baselines and custom reasoning experiments at controlled depths."
+    },
+    {
+      "index": 18,
+      "url": "https://medium.com/@georgekar91/measuring-confidence-in-llm-responses-e7df525c283f",
+      "title": "Measuring Confidence in LLM Responses",
+      "summary": "Survey of confidence estimation methods: self-reported scores, token probabilities, ensemble consistency, calibration techniques. Covers post-hoc temperature scaling and ensemble methods. Recommends consistency-based approaches for robust estimates."
+    },
+    {
+      "index": 19,
+      "url": "https://arxiv.org/abs/2509.22338",
+      "title": "Advancing Natural Language Formalization to First Order Logic with Fine-tuned LLMs",
+      "summary": "Systematic evaluation of fine-tuned LLMs for NL→FOL translation. Compares architectures (encoder-decoder vs. decoder-only), fine-tuning strategies, vocabulary extension, and predicate discovery. Fine-tuning outperforms zero-shot on domain predicates."
+    },
+    {
+      "index": 20,
+      "url": "https://www.swi-prolog.org/pldoc/man?predicate=catch/3",
+      "title": "SWI-Prolog: Exception Handling (catch/3, throw/1)",
+      "summary": "Official reference for catch/3 and throw/1 predicates. Catch pattern: catch(Goal, Catcher, Recovery). Enables structured exception handling for failure interception. Foundation for automated LLM recovery on proof failures."
+    }
+  ],
+  "follow_up_questions": [
+    "What is the relationship between per-bridge-fact LLM confidence (either self-reported or SelfCheckGPT-computed) and actual correctness of injected facts on CLUTRR and RuleTaker? Does the correlation hold across domains (kinship vs. synthetic logical reasoning)?",
+    "What is the token cost and latency overhead of proof-failure-triggered querying (per failed subgoal) compared to upfront extraction, and does it remain tractable for 3000-character documents? Does selective interception (only marked predicates) reduce overhead sufficiently?",
+    "Does demand-driven bridge fact querying outperform a simpler baseline that pre-extracts all possible bridge facts via a single LLM call? What is the trade-off between probe specificity (closed-form subgoal questions) and probe generality (open-ended extraction)?",
+    "How do human readers perceive proof traces from demand-driven querying vs. upfront-extraction traces in terms of debuggability and auditability? Can end-users effectively understand why a proof succeeded or failed?"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "selected_datasets": ["folio", "ruletaker"],
+  "selection_rationale": {
+    "folio": "Expert-annotated FOL dataset with gold premises-FOL and conclusion-FOL fields. Unique because it provides ground-truth first-order logic formulas paired with natural language premises, enabling direct evaluation of FOL translation accuracy. 1204 examples, expert-annotated by Yale.",
+    "ruletaker": "Canonical benchmark for rule-based logical deduction. 707,935 examples across 8 depth/complexity variants (depth-0 through NatLang). Supports entailment/not_entailment labeling. Direct evaluation benchmark for neuro-symbolic reasoning systems."
+  },
+  "all_datasets": {
+    "folio": {
+      "total_rows": 1204,
+      "splits": {"train": 1004, "validation": 200},
+      "reasoning_type": "first_order_logic",
+      "has_gold_fol": true,
+      "label_space": ["True", "False", "Unknown"],
+      "avg_n_atomic_facts": 5.2,
+      "source_url": "https://huggingface.co/datasets/tasksource/folio",
+      "paper": "FOLIO: Natural Language Reasoning with First-Order Logic (Han et al., 2022)",
+      "hf_downloads": 1702
+    },
+    "ruletaker": {
+      "total_rows_available": 707935,
+      "rows_sampled": 50000,
+      "sampling_strategy": "stratified by depth config, 6250 per depth variant",
+      "depth_variants": ["depth-0", "depth-1", "depth-2", "depth-3", "depth-3ext", "depth-3ext-NatLang", "depth-5", "NatLang"],
+      "reasoning_type": "rule_based_deduction",
+      "label_space": ["entailment", "not entailment"],
+      "source_url": "https://huggingface.co/datasets/tasksource/ruletaker",
+      "paper": "Transformers as Soft Reasoners over Language (Clark et al., IJCAI 2020)",
+      "hf_downloads": 794
+    },
+    "proofwriter": {
+      "total_rows_available": 85468,
+      "rows_sampled": 30000,
+      "reasoning_type": "proof_chain_deduction",
+      "label_space": ["True", "False", "Unknown"],
+      "has_proof_chains": true,
+      "source_url": "https://huggingface.co/datasets/tasksource/proofwriter",
+      "hf_downloads": 2144
+    },
+    "clutrr": {
+      "total_rows": 10244,
+      "reasoning_type": "kinship_multi_hop",
+      "label_space": "18 kinship relation types",
+      "source_url": "logicreasoning/logi_glue config cluttr",
+      "hf_downloads": 1245
+    }
+  },
+  "unified_schema": {
+    "input": "Concatenation of document_text and query as natural language prompt",
+    "output": "Expected answer label as string",
+    "metadata_source_dataset": "Dataset name",
+    "metadata_reasoning_type": "Type of reasoning (first_order_logic, rule_based_deduction, etc.)",
+    "metadata_split": "train/validation/test",
+    "metadata_multi_hop_depth": "Numeric depth of reasoning chain",
+    "metadata_task_type": "Task category (logical_entailment, three_way_entailment, relation_classification)",
+    "metadata_premises_fol": "Gold FOL formula (FOLIO only)",
+    "metadata_conclusion_fol": "Gold FOL conclusion (FOLIO only)",
+    "metadata_proof_chain_length": "Number of proof steps (ProofWriter)",
+    "metadata_config": "Depth/complexity config (RuleTaker, ProofWriter)"
+  },
+  "total_combined_examples": 91448,
+  "output_files": {
+    "full_data_out.json": "All 91448 examples across 4 datasets (86.8 MB)",
+    "mini_full_data_out.json": "3 examples per dataset (12 total) for rapid testing",
+    "preview_full_data_out.json": "3 examples per dataset with strings truncated to 200 chars"
+  }
+}

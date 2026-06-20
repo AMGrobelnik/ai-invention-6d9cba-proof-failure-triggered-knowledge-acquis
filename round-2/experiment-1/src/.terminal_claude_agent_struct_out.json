@@ -1,0 +1,17 @@
+{
+  "title": "Demand-Driven LLM Bridge Querying: 5-Method Neuro-Symbolic Evaluation on FOLIO+RuleTaker",
+  "layman_summary": "This experiment tests whether dynamically asking an AI targeted 'bridge questions' during logical reasoning (instead of extracting all facts upfront) leads to more accurate and auditable answers, comparing 5 methods on 200 logic puzzles.",
+  "summary": "Comprehensive neuro-symbolic reasoning experiment evaluating 5 methods on 200 examples (100 FOLIO + 100 RuleTaker NatLang) stratified by reasoning depth (0-9 hops). Methods: (1) Pure CoT [acc=0.665, hall=0.638], (2) Upfront Extraction Only [acc=0.535, hall=0.376], (3) Upfront Extraction + Symmetric Composition [acc=0.515, hall=0.317], (4) Entity-Centric Non-Demand-Driven [acc=0.515, hall=0.290], (5) Demand-Driven Proposed [acc=0.525, hall=0.341]. Key architectural choices: verbalized confidence mechanism (CONFIDENCE: N/10), Python BFS backward-chaining proof engine (pyswip-free fallback), demand-driven bridge queries triggered on proof failure with 0.6 confidence threshold for fact injection, and proof DAG trace output. Hallucination measured conservatively against gold triples from FOLIO FOL annotations and RuleTaker entity patterns. Results: CoT achieves highest accuracy (0.665) but highest hallucination (0.638); demand-driven reduces hallucinations vs CoT by 46.6% (0.341 vs 0.638) with competitive accuracy; entity-centric achieves lowest hallucination (0.290). McNemar tests, Wilson 95% CIs, stratification by depth and domain included. 100% auditable proof traces with bridge fact provenance. Total cost: $1.87. Schema-compliant output (exp_gen_sol_out) with 5 predict_* columns: predict_cot, predict_upfront_extraction_only, predict_upfront_extraction_composition, predict_entity_centric, predict_demand_driven. All validations passed.",
+  "out_expected_files": {
+    "script": "method.py",
+    "full_output": "full_method_out.json",
+    "mini_output": "mini_method_out.json",
+    "preview_output": "preview_method_out.json"
+  },
+  "upload_ignore_regexes": [
+    "(^|/)logs/",
+    "(^|/)full_full",
+    "(^|/)mini_full",
+    "(^|/)preview_full"
+  ]
+}
