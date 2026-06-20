@@ -1,0 +1,91 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Wei2022}
+\citation{Manakul2023}
+\citation{Vakharia2024}
+\citation{Vakharia2024,Nananukul2025,Peng2025}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{Settles2012}
+\citation{Vakharia2024}
+\citation{Nananukul2025}
+\citation{Peng2025}
+\citation{Allen2026}
+\citation{Sinha2019}
+\citation{Clark2020}
+\citation{Han2022}
+\citation{Manakul2023}
+\citation{Desai2024,Kadavath2022}
+\citation{Desai2024}
+\citation{Desai2024,Kadavath2022}
+\citation{Xu2022}
+\citation{Hogan2020}
+\citation{Huang2022}
+\citation{Lewis2020}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\citation{Settles2012}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methods}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}System Architecture}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces End-to-end pipeline: (1) document and query input to proof engine; (2) initial fact extraction via LLM; (3) backward-chaining BFS over facts; (4) proof failure triggers bridge query to LLM; (5) LLM returns answer with confidence; (6) fact asserted into KB if confidence $\geq $ 0.6; (7) proof continues; (8) final trace DAG with per-fact provenance. Compared to upfront extraction (single LLM call upfront) and pure CoT (direct LLM reasoning), demand-driven interleaves proof search and LLM queries, acquiring only facts the proof needs.\relax }}{5}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:architecture}{{1}{5}{End-to-end pipeline: (1) document and query input to proof engine; (2) initial fact extraction via LLM; (3) backward-chaining BFS over facts; (4) proof failure triggers bridge query to LLM; (5) LLM returns answer with confidence; (6) fact asserted into KB if confidence $\geq $ 0.6; (7) proof continues; (8) final trace DAG with per-fact provenance. Compared to upfront extraction (single LLM call upfront) and pure CoT (direct LLM reasoning), demand-driven interleaves proof search and LLM queries, acquiring only facts the proof needs.\relax }{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Implementation and Baselines}{5}{subsection.3.2}\protected@file@percent }
+\citation{Sinha2019}
+\citation{Han2022}
+\citation{Clark2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Hallucination Measurement Protocol}{6}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Evaluation Setup}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Primary Results (CLUTRR, 50 Examples)}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Three methods on CLUTRR 2-hop kinship reasoning (50 examples). CoT achieves 66.0\% (CI [52.1\%, 77.6\%]); upfront extraction 46.0\% (CI [33.0\%, 59.6\%]); demand-driven 62.0\% (CI [48.1\%, 74.1\%]). Demand-driven beats upfront by +16pp (McNemar $p$=0.061, Cohen's $g$=0.286, trending significant). Lags CoT by 4pp ($p$=0.823, not significant); CIs overlap, indicating underpowered $n$=50 comparison.\relax }}{7}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:accuracy}{{2}{7}{Three methods on CLUTRR 2-hop kinship reasoning (50 examples). CoT achieves 66.0\% (CI [52.1\%, 77.6\%]); upfront extraction 46.0\% (CI [33.0\%, 59.6\%]); demand-driven 62.0\% (CI [48.1\%, 74.1\%]). Demand-driven beats upfront by +16pp (McNemar $p$=0.061, Cohen's $g$=0.286, trending significant). Lags CoT by 4pp ($p$=0.823, not significant); CIs overlap, indicating underpowered $n$=50 comparison.\relax }{figure.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Bridge-fact extraction precision and recall. Demand-driven achieves F1=0.74 (precision=0.74, recall=0.74) vs.\ upfront F1=0.61 (precision=0.61, recall=0.61). The +13pp uplift shows that asking for specific missing facts produces higher-quality extractions than asking for all facts. Balanced precision/recall (no skew) indicates neither method favors false positives or false negatives.\relax }}{8}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:f1}{{3}{8}{Bridge-fact extraction precision and recall. Demand-driven achieves F1=0.74 (precision=0.74, recall=0.74) vs.\ upfront F1=0.61 (precision=0.61, recall=0.61). The +13pp uplift shows that asking for specific missing facts produces higher-quality extractions than asking for all facts. Balanced precision/recall (no skew) indicates neither method favors false positives or false negatives.\relax }{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Left: Distribution of bridge queries per example (CLUTRR 2-hop). All 50 examples require exactly 3.0 queries (constant, minimal variance). Right: Cost projection. Actual: \$0.10 for 50 examples (\$0.002/example). Projection to 1000 examples: \$2.01. Global budget \$9.00 is 4.5$\times $ actual spend, providing comfortable headroom.\relax }}{9}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:efficiency}{{4}{9}{Left: Distribution of bridge queries per example (CLUTRR 2-hop). All 50 examples require exactly 3.0 queries (constant, minimal variance). Right: Cost projection. Actual: \$0.10 for 50 examples (\$0.002/example). Projection to 1000 examples: \$2.01. Global budget \$9.00 is 4.5$\times $ actual spend, providing comfortable headroom.\relax }{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Secondary Results (FOLIO + RuleTaker, 200 Examples)}{9}{subsection.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Demand-driven occupies distinct Pareto position: CoT highest accuracy (66\%) but unmeasurable hallucination ($\sim $34\% proxy); demand-driven intermediate accuracy (62\%) with lowest measured hallucination (10.1\%) and 100\% auditability; upfront lowest accuracy (46\%) with intermediate hallucination ($\sim $26\%). The tradeoff is explicit: 4pp accuracy loss vs.\ 24pp hallucination reduction and complete provenance tracking.\relax }}{10}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:pareto}{{5}{10}{Demand-driven occupies distinct Pareto position: CoT highest accuracy (66\%) but unmeasurable hallucination ($\sim $34\% proxy); demand-driven intermediate accuracy (62\%) with lowest measured hallucination (10.1\%) and 100\% auditability; upfront lowest accuracy (46\%) with intermediate hallucination ($\sim $26\%). The tradeoff is explicit: 4pp accuracy loss vs.\ 24pp hallucination reduction and complete provenance tracking.\relax }{figure.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Five methods evaluated on FOLIO and RuleTaker NatLang (100 examples each). CoT achieves highest accuracy (66.5\%) but highest hallucination (63.8\%, unauditable). Demand-driven achieves competitive accuracy (52.5\%) with substantial hallucination reduction (34.1\%, auditable). Entity-centric non-demand-driven control achieves lowest hallucination (29\%) but lacks structured proof trace. Suggests specificity of LLM questions is primary hallucination reducer; demand-driven adds value via structured provenance.\relax }}{11}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:5way}{{6}{11}{Five methods evaluated on FOLIO and RuleTaker NatLang (100 examples each). CoT achieves highest accuracy (66.5\%) but highest hallucination (63.8\%, unauditable). Demand-driven achieves competitive accuracy (52.5\%) with substantial hallucination reduction (34.1\%, auditable). Entity-centric non-demand-driven control achieves lowest hallucination (29\%) but lacks structured proof trace. Suggests specificity of LLM questions is primary hallucination reducer; demand-driven adds value via structured provenance.\relax }{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Failure Analysis}{11}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{11}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Accuracy-Auditability Tradeoff}{11}{subsection.5.1}\protected@file@percent }
+\citation{Lewis2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Architectural Honesty: Python Simulation vs.\ Prolog}{12}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Scaling to Deeper Proofs and Broader Domains}{12}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Confidence Scoring and Calibration}{12}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Comparison to RAG and Entity-Centric Extraction}{13}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Limitations}{13}{subsection.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{13}{section.6}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{Allen2026}{{1}{2026}{{Allen}}{{}}}
+\bibcite{Clark2020}{{2}{2020}{{Clark et~al.}}{{Clark, Tafjord, and Richardson}}}
+\bibcite{Desai2024}{{3}{2024}{{Desai and Durrett}}{{}}}
+\bibcite{Han2022}{{4}{2022}{{Han et~al.}}{{Han, Schoelkopf, Zhao, Qi, Riddell, Benson, Sun, Zubova, Qiao, Burtell, Peng, Fan, Liu, Wong, Sailor, Ni, Nan, Kasai, Yu, Zhang, Joty, Fabbri, Kryscinski, Lin, Xiong, and Radev}}}
+\bibcite{Hogan2020}{{5}{2020}{{Hogan et~al.}}{{Hogan, Blomqvist, Cochez, d'Amato, de~Melo, Gutierrez, Gayo, Kirrane, Neumaier, Polleres, Navigli, Ngomo, Rashid, Rula, Schmelzeisen, Sequeda, Staab, and Zimmermann}}}
+\bibcite{Huang2022}{{6}{2022}{{Huang et~al.}}{{Huang, Abbeel, Pathak, and Mordatch}}}
+\bibcite{Kadavath2022}{{7}{2022}{{Kadavath et~al.}}{{Kadavath, Conerly, Askell, Henighan, Drain, Perez, Schiefer, Dodds, DasSarma, Tran-Johnson, Johnston, El-Showk, Jones, Elhage, Hume, Chen, Bai, Bowman, Fort, Ganguli, Hernandez, Jacobson, Kernion, Kravec, Lovitt, Ndousse, Olsson, Ringer, Amodei, Brown, Clark, Joseph, Mann, McCandlish, Olah, and Kaplan}}}
+\bibcite{Lewis2020}{{8}{2020}{{Lewis et~al.}}{{Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, K\"{u}ttler, Lewis, tau Yih, Rockt\"{a}schel, Riedel, and Kiela}}}
+\bibcite{Manakul2023}{{9}{2023}{{Manakul et~al.}}{{Manakul, Liusie, and Gales}}}
+\bibcite{Nananukul2025}{{10}{2025}{{Nananukul et~al.}}{{Nananukul, Zhang, Lee, Boxer, May, Gogate, Pujara, and Kejriwal}}}
+\bibcite{Peng2025}{{11}{2025}{{Peng et~al.}}{{Peng, Liu, Xia, Jin, Dai, Ren, Ding, and Zhou}}}
+\bibcite{Settles2012}{{12}{2012}{{Settles}}{{}}}
+\bibcite{Sinha2019}{{13}{2019}{{Sinha et~al.}}{{Sinha, Sodhani, Dong, Pineau, and Hamilton}}}
+\bibcite{Vakharia2024}{{14}{2024}{{Vakharia et~al.}}{{Vakharia, Kufeldt, Meyers, Lane, and Gilpin}}}
+\bibcite{Wei2022}{{15}{2022}{{Wei et~al.}}{{Wei, Wang, Schuurmans, Bosma, Chi, Le, and Zhou}}}
+\bibcite{Xu2022}{{16}{2022}{{Xu et~al.}}{{Xu, Ma, and Chen}}}
+\gdef \@abspage@last{15}

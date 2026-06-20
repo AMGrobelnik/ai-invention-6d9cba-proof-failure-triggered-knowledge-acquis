@@ -1,0 +1,148 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allen(2026)]{Allen2026}
+Bradley~P. Allen.
+\newblock Elenchus: Generating knowledge bases from prover-skeptic dialogues.
+\newblock \emph{ArXiv}, abs/2603.06974, 2026.
+\newblock \doi{10.48550/arXiv.2603.06974}.
+
+\bibitem[Clark et~al.(2020)Clark, Tafjord, and Richardson]{Clark2020}
+Peter Clark, Oyvind Tafjord, and Kyle Richardson.
+\newblock Transformers as soft reasoners over language.
+\newblock In \emph{International Joint Conference on Artificial Intelligence},
+  pages 3882--3890, 2020.
+\newblock \doi{10.24963/ijcai.2020/537}.
+
+\bibitem[Desai and Durrett(2024)]{Desai2024}
+Shrey Desai and Greg Durrett.
+\newblock Calibrating verbalized confidence with self-generated distractors.
+\newblock \emph{ArXiv}, abs/2410.06707, 2024.
+\newblock \doi{10.48550/arXiv.2410.06707}.
+
+\bibitem[Han et~al.(2022)Han, Schoelkopf, Zhao, Qi, Riddell, Benson, Sun,
+  Zubova, Qiao, Burtell, Peng, Fan, Liu, Wong, Sailor, Ni, Nan, Kasai, Yu,
+  Zhang, Joty, Fabbri, Kryscinski, Lin, Xiong, and Radev]{Han2022}
+Simeng Han, Hailey Schoelkopf, Yilun Zhao, Zhenting Qi, Martin Riddell, Luke
+  Benson, Lucy Sun, Ekaterina Zubova, Yujie Qiao, Matthew Burtell, David Peng,
+  Jonathan Fan, Yixin Liu, Brian Wong, Malcolm Sailor, Ansong Ni, Linyong Nan,
+  Jungo Kasai, Tao Yu, Rui Zhang, Shafiq Joty, Alexander Fabbri, Wojciech
+  Kryscinski, Xi~Victoria Lin, Caiming Xiong, and Dragomir Radev.
+\newblock {FOLIO}: Natural language reasoning with first-order logic.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing}, 2022.
+\newblock \doi{10.48550/arXiv.2209.00840}.
+
+\bibitem[Hogan et~al.(2020)Hogan, Blomqvist, Cochez, d'Amato, de~Melo,
+  Gutierrez, Gayo, Kirrane, Neumaier, Polleres, Navigli, Ngomo, Rashid, Rula,
+  Schmelzeisen, Sequeda, Staab, and Zimmermann]{Hogan2020}
+Aidan Hogan, Eva Blomqvist, Michael Cochez, Claudia d'Amato, Gerard de~Melo,
+  Claudio Gutierrez, Jose Emilio~Labra Gayo, Sabrina Kirrane, Sebastian
+  Neumaier, Axel Polleres, Roberto Navigli, Axel-Cyrille~Ngonga Ngomo,
+  Sabbir~M. Rashid, Anisa Rula, Lukas Schmelzeisen, Juan Sequeda, Steffen
+  Staab, and Antoine Zimmermann.
+\newblock Knowledge graphs.
+\newblock \emph{ACM Computing Surveys}, 54:\penalty0 1--37, 2020.
+\newblock \doi{10.1145/3447772}.
+
+\bibitem[Huang et~al.(2022)Huang, Abbeel, Pathak, and Mordatch]{Huang2022}
+Wenlong Huang, Pieter Abbeel, Deepak Pathak, and Igor Mordatch.
+\newblock Language models as zero-shot planners: Extracting actionable
+  knowledge for embodied agents.
+\newblock In \emph{International Conference on Machine Learning}, 2022.
+
+\bibitem[Kadavath et~al.(2022)Kadavath, Conerly, Askell, Henighan, Drain,
+  Perez, Schiefer, Dodds, DasSarma, Tran-Johnson, Johnston, El-Showk, Jones,
+  Elhage, Hume, Chen, Bai, Bowman, Fort, Ganguli, Hernandez, Jacobson, Kernion,
+  Kravec, Lovitt, Ndousse, Olsson, Ringer, Amodei, Brown, Clark, Joseph, Mann,
+  McCandlish, Olah, and Kaplan]{Kadavath2022}
+Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan
+  Perez, Nicholas Schiefer, Zachary Dodds, Nova DasSarma, Eli Tran-Johnson,
+  Scott Johnston, Sheer El-Showk, Andy Jones, Nelson Elhage, Tristan Hume, Anna
+  Chen, Yuntao Bai, Sam Bowman, Stanislav Fort, Deep Ganguli, Danny Hernandez,
+  Josh Jacobson, John Kernion, Shauna Kravec, Liane Lovitt, Kamal Ndousse,
+  Catherine Olsson, Sam Ringer, Dario Amodei, Tom Brown, Jack Clark, Nicholas
+  Joseph, Ben Mann, Sam McCandlish, Chris Olah, and Jared Kaplan.
+\newblock Language models (mostly) know what they know.
+\newblock \emph{ArXiv}, abs/2207.05221, 2022.
+\newblock \doi{10.48550/arXiv.2207.05221}.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K\"{u}ttler, Lewis, tau Yih, Rockt\"{a}schel, Riedel, and Kiela]{Lewis2020}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K\"{u}ttler, Mike Lewis, Wen tau Yih, Tim
+  Rockt\"{a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In \emph{Neural Information Processing Systems}, 2020.
+
+\bibitem[Manakul et~al.(2023)Manakul, Liusie, and Gales]{Manakul2023}
+Potsawee Manakul, Adian Liusie, and Mark J.~F. Gales.
+\newblock {SelfCheckGPT}: Zero-resource black-box hallucination detection for
+  generative large language models.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing}, 2023.
+\newblock \doi{10.18653/v1/2023.emnlp-main.557}.
+
+\bibitem[Nananukul et~al.(2025)Nananukul, Zhang, Lee, Boxer, May, Gogate,
+  Pujara, and Kejriwal]{Nananukul2025}
+Navaporn Nananukul, Yiwei Zhang, Ryan Lee, Ethan Boxer, Jonathan May, Vibhav
+  Gogate, Jay Pujara, and Mayank Kejriwal.
+\newblock {LOGicalThought}: Logic-based ontological grounding of {LLMs} for
+  high-assurance reasoning.
+\newblock \emph{ArXiv}, abs/2510.01530, 2025.
+\newblock \doi{10.48550/arXiv.2510.01530}.
+
+\bibitem[Peng et~al.(2025)Peng, Liu, Xia, Jin, Dai, Ren, Ding, and
+  Zhou]{Peng2025}
+Yuqiao Peng, Yizheng Liu, Erhao Xia, Yibo Jin, Wang-Zhou Dai, Zhongyu Ren,
+  Yue-Xin Ding, and Kuanhao Zhou.
+\newblock Abductive logical rule induction by bridging inductive logic
+  programming and multimodal large language models.
+\newblock \emph{ArXiv}, abs/2509.21874, 2025.
+\newblock \doi{10.48550/arXiv.2509.21874}.
+
+\bibitem[Settles(2012)]{Settles2012}
+Burr Settles.
+\newblock \emph{Active Learning}.
+\newblock Morgan \& Claypool Publishers, 2012.
+
+\bibitem[Sinha et~al.(2019)Sinha, Sodhani, Dong, Pineau, and
+  Hamilton]{Sinha2019}
+Koustuv Sinha, Shagun Sodhani, Jin Dong, Joelle Pineau, and William~L.
+  Hamilton.
+\newblock {CLUTRR}: A diagnostic benchmark for inductive reasoning from text.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing}, pages 4505--4514, 2019.
+\newblock \doi{10.18653/v1/D19-1458}.
+
+\bibitem[Vakharia et~al.(2024)Vakharia, Kufeldt, Meyers, Lane, and
+  Gilpin]{Vakharia2024}
+Priya Vakharia, Alexander Kufeldt, Marc Meyers, Ian Lane, and Leilani~H.
+  Gilpin.
+\newblock {ProSLM}: A prolog synergized language model for explainable
+  domain-specific knowledge-based question answering.
+\newblock \emph{ArXiv}, abs/2410.13892, 2024.
+\newblock \doi{10.48550/arXiv.2410.13892}.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Chi, Le, and
+  Zhou]{Wei2022}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Ed~H. Chi, Quoc Le, and
+  Denny Zhou.
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\newblock \emph{ArXiv}, abs/2201.11903, 2022.
+\newblock \doi{10.48550/arXiv.2201.11903}.
+
+\bibitem[Xu et~al.(2022)Xu, Ma, and Chen]{Xu2022}
+Jiashu Xu, Mingyu~Derek Ma, and Muhao Chen.
+\newblock Can {NLI} provide proper indirect supervision for low-resource
+  biomedical relation extraction?
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics}, pages 2450--2467, 2022.
+\newblock \doi{10.48550/arXiv.2212.10784}.
+
+\end{thebibliography}
